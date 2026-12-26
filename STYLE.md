@@ -9,10 +9,10 @@ One person, two sides. Both pages share the same bones. Tech is cleaner, Music i
 | Variable | Used for |
 |---|---|
 | `--ground` | Page background: warm cream on Music, near-white on Tech |
-| `--ink` | Main text and the selected side of the toggle |
+| `--ink` | Main text |
 | `--muted` | Dates, companies and other supporting text |
 | `--line` | Thin dividers |
-| `--accent` | Forest green, the only accent: links, buttons, bullets and the "Coming up" panel |
+| `--accent` | Forest green, the only accent: links, buttons, bullets, the toggle's underline and the "Coming up" panel |
 
 - To change the accent, edit `--accent` once. White text on it, and it on both backgrounds, need a contrast of at least 4.5:1.
 - Never add a second accent colour.
@@ -26,12 +26,12 @@ One person, two sides. Both pages share the same bones. Tech is cleaner, Music i
 ## Layout
 - One centred column. Section names sit on the left with content on the right, and stack on phones.
 - Compact: small text sizes and tight gaps, so a visitor sees the role, the intro and the first section without scrolling far.
-- A slim top bar stays visible while scrolling: name on the left, Tech | Music toggle in the exact centre, profile links as icons on the right. Each icon also carries its name for screen readers.
+- A slim top bar stays visible while scrolling: name on the left, Tech | Music toggle in the exact centre, profile links as icons on the right. The toggle is plain text with an underline on the bar's bottom line, with no outline of its own. Each icon also carries its name for screen readers.
 - Thin lines separate sections. No cards, shadows or gradients.
 - The "Coming up" panel is the one block of solid colour. Keep it that way so it stands out.
 
 ## Motion
-- Switching pages slides the toggle's pill across while the content fades and shifts the same way: right for Music, left for Tech. It takes about a third of a second.
+- Switching pages slides the toggle's underline across while the content fades and shifts the same way: right for Music, left for Tech. It takes about a third of a second.
 - This is the only animation. It is pure CSS, and older browsers switch instantly.
 
 ## Accessibility

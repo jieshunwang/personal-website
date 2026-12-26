@@ -175,7 +175,9 @@ def build(content):
             name=escape(name),
             links="".join(icon_link(link) for link in links),
             toggle="".join(
-                inline(t, ' aria-current="page"' if f"({filename})" in t else "") + "\n" for t in (tech, music)
+                inline(t, ' aria-current="page"').replace("</a>", '<span class="line"></span></a>\n')
+                if f"({filename})" in t else inline(t) + "\n"
+                for t in (tech, music)
             ),
         )
         out += f'<section class="hero">\n<h1>{escape(name)}</h1>\n<p class="role">{inline(role)}</p>\n{p(facts)}{button(cta)}</section>\n\n'

@@ -47,7 +47,7 @@ a:hover { text-decoration-thickness: 2px; }
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem 1.25rem;
+  padding: 0 1.25rem;
   background: var(--ground);
   border-bottom: 1px solid var(--line);
   view-transition-name: top-bar;
@@ -59,10 +59,12 @@ a:hover { text-decoration-thickness: 2px; }
 .top .links a:hover { color: var(--accent); }
 .links svg { display: block; width: 1.2rem; fill: currentColor; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.toggle { display: flex; border: 1px solid var(--ink); border-radius: 2rem; padding: 0.2rem; }
-.toggle a { padding: 0.25rem 0.9rem; border-radius: 2rem; color: var(--ink); text-decoration: none; }
+.toggle { display: flex; gap: 1.5rem; }
+.toggle a { position: relative; padding: 0.7rem 0.15rem; color: var(--muted); text-decoration: none; }
 .toggle a:hover { color: var(--accent); }
-.toggle a[aria-current] { background: var(--ink); color: var(--ground); view-transition-name: toggle-pill; }
+.toggle a[aria-current] { color: var(--ink); font-weight: 600; }
+/* Sits on the bar's bottom border, so there is only ever one line */
+.toggle .line { position: absolute; inset: auto 0 -1px; height: 3px; background: var(--accent); view-transition-name: toggle-line; }
 
 /* Opening */
 .hero { padding: 1.75rem 0 2rem; }
@@ -145,7 +147,7 @@ summary::marker { color: var(--accent); }
   html { scroll-behavior: auto; }
 }
 
-/* Switching pages: the pill slides across and the content follows it.
+/* Switching pages: the underline slides across and the content follows it.
    Browsers without support just switch instantly. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
