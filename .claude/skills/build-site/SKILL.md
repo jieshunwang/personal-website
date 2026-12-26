@@ -20,7 +20,7 @@ description: Build or update Jieshun's personal website from content.md. Use whe
    python3 .claude/skills/build-site/check.py
    ```
    Fix the cause of any failure. Never loosen the checker to make it pass.
-3. After a style or structure change, look at both pages at 390px and desktop width. Nothing may overflow sideways. Update `STYLE.md` if a rule changed.
+3. After a style or structure change, look at both pages at 390px and desktop width. Nothing may overflow sideways. Use `python3 -m http.server 8000 -d site --bind 127.0.0.1` and open http://localhost:8000, because the page animation does not run from opened files. Update `STYLE.md` if a rule changed.
 4. Tell the user what changed. Commit or push only when asked: a push to `main` publishes the site once the repo is public.
 
 In `content.md`, `|` separates the columns of a row, `###` starts an entry inside a section, and `<!-- comments -->` stay off the pages.

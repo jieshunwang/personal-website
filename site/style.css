@@ -16,7 +16,8 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* The padding keeps jump links clear of the top bar */
+html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; }
 
 body {
   margin: 0;
@@ -25,7 +26,7 @@ body {
   font: 0.9375rem/1.5 var(--sans);
 }
 
-.top, main { max-width: 54rem; margin: 0 auto; padding: 0 1.25rem; }
+main { max-width: 54rem; margin: 0 auto; padding: 0 1.25rem; }
 
 h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
@@ -37,18 +38,22 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-/* Header and Tech | Music toggle */
+/* Top bar: stays visible while scrolling, toggle in the centre */
 .top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  padding-top: 1rem;
+  justify-content: center;
+  padding: 0.5rem 1.25rem;
+  background: var(--ground);
+  border-bottom: 1px solid var(--line);
+  view-transition-name: top-bar;
 }
 .toggle { display: flex; border: 1px solid var(--ink); border-radius: 2rem; padding: 0.2rem; }
 .toggle a { padding: 0.25rem 0.9rem; border-radius: 2rem; color: var(--ink); text-decoration: none; }
 .toggle a:hover { color: var(--accent); }
-.toggle a[aria-current] { background: var(--ink); color: var(--ground); }
+.toggle a[aria-current] { background: var(--ink); color: var(--ground); view-transition-name: toggle-pill; }
 
 /* Opening */
 .hero { padding: 1.75rem 0 2rem; }
@@ -129,4 +134,20 @@ summary::marker { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/* Switching pages: the pill slides across and the content follows it.
+   Browsers without support just switch instantly. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  :root { --shift: -2rem; }
+  :root:has(.music) { --shift: 2rem; }
+
+  ::view-transition-group(*) { animation-duration: 0.35s; }
+  ::view-transition-old(root) { animation: 0.15s ease-in both page-out; }
+  ::view-transition-new(root) { animation: 0.25s 0.1s ease-out both page-in; }
+
+  @keyframes page-out { to { opacity: 0; transform: translateX(calc(var(--shift) * -1)); } }
+  @keyframes page-in { from { opacity: 0; transform: translateX(var(--shift)); } }
 }

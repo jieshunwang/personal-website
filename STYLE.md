@@ -26,10 +26,15 @@ One person, two sides. Both pages share the same bones. Tech is cleaner, Music i
 ## Layout
 - One centred column. Section names sit on the left with content on the right, and stack on phones.
 - Compact: small text sizes and tight gaps, so a visitor sees the role, the intro and the first section without scrolling far.
+- A slim top bar with the Tech | Music toggle in the centre stays visible while scrolling.
 - Thin lines separate sections. No cards, shadows or gradients.
 - The "Coming up" panel is the one block of solid colour. Keep it that way so it stands out.
+
+## Motion
+- Switching pages slides the toggle's pill across while the content fades and shifts the same way: right for Music, left for Tech. It takes about a third of a second.
+- This is the only animation. It is pure CSS, and older browsers switch instantly.
 
 ## Accessibility
 - Every link and button shows a visible outline when reached by keyboard.
 - Pages work at 390px wide with no sideways scrolling.
-- Smooth scrolling turns off for people who prefer reduced motion.
+- Smooth scrolling and the page animation turn off for people who prefer reduced motion.
