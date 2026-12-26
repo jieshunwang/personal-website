@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+
+# Private planning notes: never commit
+notes/
+.env*
