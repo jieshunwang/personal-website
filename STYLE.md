@@ -26,7 +26,7 @@ One person, two sides. Both pages share the same bones. Tech is cleaner, Music i
 ## Layout
 - One centred column. Section names sit on the left with content on the right, and stack on phones.
 - Compact: small text sizes and tight gaps, so a visitor sees the role, the intro and the first section without scrolling far.
-- A slim top bar with the Tech | Music toggle in the centre stays visible while scrolling.
+- A slim top bar stays visible while scrolling: name on the left, Tech | Music toggle in the exact centre, profile links as icons on the right. Each icon also carries its name for screen readers.
 - Thin lines separate sections. No cards, shadows or gradients.
 - The "Coming up" panel is the one block of solid colour. Keep it that way so it stands out.
 

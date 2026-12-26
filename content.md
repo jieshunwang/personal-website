@@ -10,6 +10,9 @@ Never add: client names, phone number, personal or work email, referee details.
 Jieshun Wang
 [Tech](index.html)
 [Music](music.html)
+<!-- Links below appear at the right of the top bar. To add YouTube: [YouTube](your channel address) -->
+[LinkedIn](https://www.linkedin.com/in/jieshun-wang-34bb36184/)
+[GitHub](https://github.com/jieshunwang)
 
 # Tech
 
