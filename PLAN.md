@@ -37,7 +37,7 @@ Page links are relative, so no code changes are needed.
 3. At the registrar, point the domain at GitHub Pages using the records in GitHub's guide. Do not use a wildcard record.
 4. Turn on "Enforce HTTPS".
 
-`jieshunwang.github.io` then redirects to the new domain.
+Until then, the published address is `jieshunwang.github.io/personal-website/`. It redirects to the new domain afterwards.
 
 ## Next
 - Photos and recordings
