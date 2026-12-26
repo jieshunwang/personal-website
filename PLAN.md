@@ -8,7 +8,7 @@ This repo is public. Private notes go in `notes/`, which Git ignores.
 
 ## Decisions
 - Two pages with a Tech | Music toggle: `index.html` (clean, minimal) and `music.html` (warm, artistic).
-- Cream background, charcoal text, one terracotta accent, serif headings, lots of space.
+- Compact layout, cream background, charcoal text, one forest green accent, serif headings. Details in `STYLE.md`.
 - Plain HTML and CSS. No JavaScript, trackers, external fonts or libraries.
 - Show photos only with the photographer's permission. Otherwise link to the show's page.
 
@@ -16,9 +16,10 @@ This repo is public. Private notes go in `notes/`, which Git ignores.
 | Piece | Where |
 |---|---|
 | Website text, the only source | `content.md` |
-| Skill that builds the pages | `.claude/skills/build-site/` |
+| Look and style rules | `STYLE.md` |
+| Skill and script that build the pages | `.claude/skills/build-site/` |
 | Checker | `.claude/skills/build-site/check.py` |
-| Finished pages | `site/` |
+| Finished pages, never edited by hand | `site/` |
 | Publishing | `.github/workflows/publish.yml` checks, then deploys `site/` to GitHub Pages |
 
 To change the site: edit `content.md`, ask Claude to "build the site", review, commit and push.

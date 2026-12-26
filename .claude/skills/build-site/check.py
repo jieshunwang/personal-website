@@ -1,14 +1,12 @@
-"""Check that site/*.html matches content.md exactly, and that no tracked file holds private details."""
+"""Check that site/ is freshly built, matches content.md exactly, and that no tracked file holds private details."""
 import re
 import subprocess
 import sys
 from html.parser import HTMLParser
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-PAGES = {"Tech": "index.html", "Music": "music.html"}
+from build import LINK, PAGES, ROOT, build
+
 PRIVATE = [r"@gmail\.com", r"deloitte\.com", r"(?:\+61|\b0)[ -]?4\d{2}[ -]?\d{3}[ -]?\d{3}\b"]
-LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
 
 def norm(text):
@@ -96,13 +94,17 @@ def self_test():
 
 def main():
     self_test()
-    sections = re.split(r"^# (\w+)\n", (ROOT / "content.md").read_text(encoding="utf-8"), flags=re.M)
+    content = (ROOT / "content.md").read_text(encoding="utf-8")
+    built = build(content)
+    sections = re.split(r"^# (\w+)\n", content, flags=re.M)
     parts = dict(zip(sections[1::2], sections[2::2]))
     failed = False
     for name, filename in PAGES.items():
         path = ROOT / "site" / filename
         html = path.read_text(encoding="utf-8") if path.is_file() else ""
         errors = check(parts["Shared"] + parts[name], html, ROOT / "site")
+        if html != built[filename]:
+            errors.append("out of date or edited by hand: run build.py")
         failed = failed or bool(errors)
         print(f"{filename}: {'FAILED' if errors else 'ok'}")
         for e in errors:
