@@ -4,7 +4,7 @@ import subprocess
 import sys
 from html.parser import HTMLParser
 
-from build import LINK, PAGES, ROOT, build
+from build import LINK, PAGES, PHOTO, ROOT, build
 
 PRIVATE = [r"@gmail\.com", r"deloitte\.com", r"(?:\+61|\b0)[ -]?4\d{2}[ -]?\d{3}[ -]?\d{3}\b"]
 
@@ -17,7 +17,7 @@ def norm(text):
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.texts, self.links, self.assets, self.ids = [], [], [], set()
+        self.texts, self.links, self.photos, self.assets, self.ids = [], [], [], [], set()
         self.title = self.description = ""
         self.tag = ""
 
@@ -31,6 +31,7 @@ class Page(HTMLParser):
             self.assets.append(a.get("src") or a["href"])
         if tag == "img":
             self.texts.append(a.get("alt", ""))
+            self.photos.append(a.get("src", ""))
         if tag == "meta" and a.get("name") == "description":
             self.description = a.get("content", "")
 
@@ -46,12 +47,14 @@ class Page(HTMLParser):
 
 def check(content, html, site):
     """Return the problems for one page. content is its markdown, html its page source."""
-    errors, meta, lines, links = [], {}, [], []
+    errors, meta, lines, links, photos = [], {}, [], [], []
     for line in re.sub(r"<!--.*?-->", "", content, flags=re.S).splitlines():
         m = re.match(r"(title|description): (.+)", line)
         if m:
             meta[m[1]] = m[2].strip()
             continue
+        photos += [url for _, url in PHOTO.findall(line)]
+        line = PHOTO.sub(r"\1", line)
         links += [url for _, url in LINK.findall(line)]
         line = LINK.sub(r"\1", re.sub(r"^(#+|-) ", "", line.strip()))
         if norm(line):
@@ -65,6 +68,8 @@ def check(content, html, site):
     errors += [f"not in content.md: {t.strip()}" for t in page.texts if norm(t) not in allowed]
     errors += [f"link missing from page: {u}" for u in sorted(set(links) - set(page.links))]
     errors += [f"link not in content.md: {u}" for u in sorted(set(page.links) - set(links))]
+    if page.photos != photos:
+        errors.append(f"photos differ from content.md: {page.photos} instead of {photos}")
     for key in ("title", "description"):
         if getattr(page, key).strip() != meta.get(key):
             errors.append(f"{key} differs from content.md")
@@ -87,6 +92,9 @@ def self_test():
     assert check(md, good, ROOT) == []
     assert check(md, good.replace("C#", "C"), ROOT) == ["missing from page: C# | 2026"]
     assert check(md, good + "<p>Award winner</p>", ROOT) == ["not in content.md: Award winner"]
+    photo = '<img src="content.md" alt="Me">'
+    assert check(md + "\n![Me](content.md)", good + photo, ROOT) == []
+    assert len(check(md, good + photo, ROOT)) == 2 and len(check(md + "\n![Me](content.md)", good, ROOT)) == 2
     # Split so this file does not trip its own check
     assert private_details("0412 " + "345 678") and private_details("a@" + "gmail.com")
     assert private_details("3,000+ employees, 2024 to 2026") == []

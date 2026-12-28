@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 PAGES = {"Tech": "index.html", "Music": "music.html"}
+PHOTO = re.compile(r"!\[([^\]]+)\]\(([^)\s]+)\)")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
 # Icon shapes for links in the top bar, from Simple Icons (CC0). Any other link shows its name.
@@ -72,6 +73,16 @@ def icon_link(line):
     return f'<a href="{escape(url)}" title="{label}">{svg}<span class="hidden">{label}</span></a>\n'
 
 
+def img(alt, src, attrs=' loading="lazy"'):
+    return f'<img class="photo" src="{escape(src)}" alt="{escape(alt)}"{attrs}>\n'
+
+
+def lift_photo(text, attrs=' loading="lazy"'):
+    """Return (text without its photo, the photo's HTML or "")."""
+    found = PHOTO.search(text)
+    return PHOTO.sub("", text), img(*found.groups(), attrs) if found else ""
+
+
 def p(texts, attrs=""):
     return "".join(f"<p{attrs}>{inline(t)}</p>\n" for t in texts)
 
@@ -94,7 +105,11 @@ def block(name, body, cls="", attrs=' class="block"'):
 
 
 def about(name, text):
-    return block(name, p(paras(text)), "prose lead")
+    text, photo = lift_photo(text)
+    body = p(paras(text))
+    if not photo:
+        return block(name, body, "prose lead")
+    return block(name, f'<div class="prose lead">\n{body}</div>\n{photo}', "beside portrait")
 
 
 def coming_up(name, text):
@@ -126,7 +141,16 @@ def jobs(name, text):
 
 
 def services(name, text):
-    return block(name, ul("services", items(text)))
+    text, photo = lift_photo(text)
+    return block(name, ul("services", items(text)) + photo, "beside" if photo else "")
+
+
+def photos(name, text):
+    body = ""
+    for row in items(text):
+        photo, show, year = row.split(" | ")
+        body += f"<figure>\n{lift_photo(photo)[1]}<figcaption><em>{inline(show)}</em> {inline(year)}</figcaption>\n</figure>\n"
+    return block(name, body, "photos")
 
 
 def titles(name, text):
@@ -153,6 +177,7 @@ LAYOUTS = {
     "Coming up": coming_up,
     "Book me for": services,
     "Music direction highlights": titles,
+    "Photos": photos,
     "All productions": credits,
     "Training and tools": pairs,
     "Contact": contact,
@@ -167,6 +192,7 @@ def build(content):
     pages = {}
     for page, filename in PAGES.items():
         intro, sections = split(parts[page], 2)
+        intro, photo = lift_photo(intro, "")
         title, description, role, *facts, cta = lines(intro)
         out = HEAD.format(
             title=escape(title.replace("title: ", "", 1)),
@@ -180,7 +206,10 @@ def build(content):
                 for t in (tech, music)
             ),
         )
-        out += f'<section class="hero">\n<h1>{escape(name)}</h1>\n<p class="role">{inline(role)}</p>\n{p(facts)}{button(cta)}</section>\n\n'
+        hero = f'<h1>{escape(name)}</h1>\n<p class="role">{inline(role)}</p>\n{p(facts)}{button(cta)}'
+        if photo:
+            hero = f"<div>\n{hero}</div>\n{photo}"
+        out += f'<section class="hero{" beside" if photo else ""}">\n{hero}</section>\n\n'
         for heading, text in sections:
             if heading not in LAYOUTS:
                 raise SystemExit(f'No layout for section "{heading}". Add it to LAYOUTS in build.py.')

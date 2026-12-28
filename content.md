@@ -2,6 +2,7 @@
 Everything in this file is published, except comments like this one.
 "# Tech" becomes site/index.html, "# Music" becomes site/music.html, "# Shared" appears on both.
 "title:" and "description:" lines are for the browser tab and search results.
+Photos: ![description for people who can't see it](photos/file.jpg). One each at the top, in About and in Book me for.
 Never add: client names, phone number, personal or work email, referee details.
 -->
 
@@ -104,6 +105,7 @@ description: Sydney pianist and music director for musical theatre, pit keyboard
 Pianist & Music Director
 Sydney
 [Book me for a gig](#contact)
+![Jieshun playing a keyboard in blue light, watching the stage](photos/mamma-mia-focused.jpg)
 
 ## Coming up
 
@@ -121,6 +123,8 @@ I'm a pianist and music director with a classical foundation and experience acro
 
 By day, I'm an [integration consultant](index.html).
 
+![Jieshun cueing with one hand while playing with the other](photos/13-cueing-portrait.jpg)
+
 ## Book me for
 
 - Music direction
@@ -129,6 +133,8 @@ By day, I'm an [integration consultant](index.html).
 - Rehearsal piano and accompaniment
 - Music copying
 
+![Jieshun conducting with both hands raised, wearing headphones](photos/merrily-conducting.jpg)
+
 ## Music direction highlights
 
 - [13](https://theregals.com.au/category/shows/2026-season/2026-13/) | The Regals Musical Society | 2026
@@ -136,6 +142,15 @@ By day, I'm an [integration consultant](index.html).
 - [Merrily We Roll Along](https://www.unswmts.org/mts-productions/merrily-we-roll-along-2025) | UNSW Musical Theatre Society | 2025
 - [Little Shop of Horrors](https://www.unswmts.org/mts-productions/little-shop-of-horrors-2024) | UNSW Musical Theatre Society | 2024
 - [The Last Five Years](https://www.unswmts.org/mts-productions/the-last-five-years-2022) | UNSW Musical Theatre Society | 2022
+
+## Photos
+
+- ![Two hands on a lit keyboard, seen from above](photos/mamma-mia-hands.jpg) | Mamma Mia! | 2026
+- ![Jieshun laughing while playing](photos/mamma-mia-laughing.jpg) | Mamma Mia! | 2026
+- ![Jieshun playing with hands wide apart, looking up](photos/mamma-mia-hands-wide.jpg) | Mamma Mia! | 2026
+- ![Jieshun from the side, playing a lit keyboard in the dark](photos/frozen-side-view.jpg) | Frozen | 2026
+- ![Jieshun at the keyboard with one hand raised to cue](photos/13-cueing.jpg) | 13 | 2026
+- ![Jieshun playing in the pit with the band behind](photos/frozen-lit-keys.jpg) | Frozen | 2026
 
 ## All productions
 

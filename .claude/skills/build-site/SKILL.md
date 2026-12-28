@@ -10,6 +10,7 @@ description: Build or update Jieshun's personal website from content.md. Use whe
 | To change | Edit |
 |---|---|
 | Words, links, order | `content.md` |
+| Photos | Files in `site/photos/`, then `![description](photos/file.jpg)` in `content.md` |
 | Colours, sizes, spacing | `site/style.css`, following `STYLE.md` |
 | Page structure, or a new section | `build.py` (add the section to `LAYOUTS`) |
 

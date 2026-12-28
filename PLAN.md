@@ -16,6 +16,7 @@ This repo is public. Private notes go in `notes/`, which Git ignores.
 | Piece | Where |
 |---|---|
 | Website text, the only source | `content.md` |
+| Photos | `site/photos/`, placed from `content.md` |
 | Look and style rules | `STYLE.md` |
 | Skill and script that build the pages | `.claude/skills/build-site/` |
 | Checker | `.claude/skills/build-site/check.py` |
@@ -40,7 +41,7 @@ Page links are relative, so no code changes are needed.
 Until then, the published address is `jieshunwang.github.io/personal-website/`. It redirects to the new domain afterwards.
 
 ## Next
-- Photos and recordings
+- Recordings
 - Custom domain and a matching email address
 - A Projects section
 - Possibly a shop, hosted by Shopify and linked from here

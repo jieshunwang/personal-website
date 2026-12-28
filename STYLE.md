@@ -30,6 +30,12 @@ One person, two sides. Both pages share the same bones. Tech is cleaner, Music i
 - Thin lines separate sections. No cards, shadows or gradients.
 - The "Coming up" panel is the one block of solid colour. Keep it that way so it stands out.
 
+## Photos
+- Rounded corners, no borders or shadows. Main photo 4:3, About portrait 4:5, all others 3:2.
+- Beside the text on wide screens and below it on phones. The Photos section is three across, or two on phones.
+- Caption with the show in italics and the year. Every photo needs a short description for screen readers.
+- Save as JPG, up to 1200px wide and about 100 KB, with location and camera details removed.
+
 ## Motion
 - Switching pages slides the toggle's underline across while the content fades and shifts the same way: right for Music, left for Tech. It takes about a third of a second.
 - This is the only animation. It is pure CSS, and older browsers switch instantly.

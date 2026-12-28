@@ -92,7 +92,7 @@ a:hover { text-decoration-thickness: 2px; }
   border-top: 1px solid var(--line);
 }
 .block > div { display: grid; gap: 1.25rem; }
-.block > .prose { gap: 0.6rem; max-width: 38rem; }
+.block .prose { display: grid; gap: 0.6rem; max-width: 38rem; }
 .lead p:first-child { font: 1.125rem/1.5 var(--serif); }
 .muted { color: var(--muted); }
 
@@ -108,6 +108,17 @@ a:hover { text-decoration-thickness: 2px; }
 .rows li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: 0.25rem 0; border-bottom: 1px solid var(--line); }
 .rows span:last-child { color: var(--muted); }
 .rows + p { margin-top: 0.4rem; }
+
+/* Photos. A .beside photo sits right of the text, and below it on phones */
+.photo { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.5rem; }
+.hero .photo { aspect-ratio: 4 / 3; }
+.portrait .photo { aspect-ratio: 4 / 5; }
+.beside, .block > .beside { display: grid; grid-template-columns: minmax(0, 1fr) var(--photo, 20rem); align-items: start; gap: 1rem 2rem; }
+.hero.beside { --photo: 24rem; align-items: center; }
+.portrait { --photo: 11rem; }
+.block > .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.photos figure { margin: 0; }
+.photos figcaption { margin-top: 0.3rem; color: var(--muted); font-size: 0.875rem; }
 
 /* Music page */
 .show { padding: 1.25rem 1.5rem; margin-bottom: 2rem; border-radius: 0.5rem; background: var(--accent); color: #fff; }
@@ -139,6 +150,9 @@ summary::marker { color: var(--accent); }
 
 @media (max-width: 46rem) {
   .block { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 0; }
+  .beside, .block > .beside { grid-template-columns: minmax(0, 1fr); }
+  .portrait .photo { width: 11rem; }
+  .block > .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .credits li { grid-template-columns: minmax(0, 1fr) auto; }
   .credits em, .credits span:nth-child(2) { grid-column: 1 / -1; }
 }
