@@ -156,6 +156,7 @@ By day, I'm an [integration consultant](index.html).
 
 ### Conducting and music direction
 - The Wedding Singer | Music Director | The Regals Musical Society | Apr 2027
+- SpongeBob SquarePants: The Broadway Musical | Assistant Music Director, Conductor | Company of Dramatic Arts | Nov 2026
 - 13 | Music Director | The Regals Musical Society | Aug 2026
 - Nerdy Prudes Must Die | Music Director | UNSW Musical Theatre Society | Jul 2026
 - Company | Assistant Music Director, Repetiteur, Keyboard 1 | The Regals Musical Society | Oct 2025
