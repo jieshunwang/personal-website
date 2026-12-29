@@ -111,7 +111,7 @@ Sydney
 
 <!-- Replace after 11 April 2027. -->
 ### The Wedding Singer
-![The Wedding Singer in yellow neon lettering joined to a microphone, on a purple stage](photos/wedding-singer.jpg)
+![The Wedding Singer in yellow neon lettering joined to a microphone, with the words Move That Thang, on a purple stage](photos/wedding-singer.jpg)
 Music Director
 The Regals Musical Society
 3 to 11 April 2027
