@@ -28,10 +28,10 @@ One person, two sides. Both pages share the same bones. Tech is cleaner, Music i
 - Compact: small text sizes and tight gaps, so a visitor sees the role, the intro and the first section without scrolling far.
 - A slim top bar stays visible while scrolling: name on the left, Tech | Music toggle in the exact centre, profile links as icons on the right. The toggle is plain text with an underline on the bar's bottom line, with no outline of its own. Each icon also carries its name for screen readers.
 - Thin lines separate sections. No cards, shadows or gradients.
-- The "Coming up" panel is the one block of solid colour. Keep it that way so it stands out.
+- The "Coming up" panel is the one block of solid colour. Keep it that way so it stands out. The show's artwork, if there is any, fills the top of the panel uncropped. Below it, the title and button sit left and the details right, stacked on phones.
 
 ## Photos
-- Rounded corners, no borders or shadows. Main photo 4:3, About portrait 4:5, all others 3:2.
+- Rounded corners, no borders or shadows. Main photo 4:3, About portrait 4:5, all others 3:2. Show artwork in "Coming up" keeps its own shape: set its ratio in `.show .photo` when the show changes.
 - Beside the text on wide screens and below it on phones. The Photos section is three across, or two on phones.
 - Caption with the show in italics and the year. Every photo needs a short description for screen readers.
 - Save as JPG, up to 1200px wide and about 100 KB, with location and camera details removed.

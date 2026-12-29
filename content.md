@@ -2,7 +2,7 @@
 Everything in this file is published, except comments like this one.
 "# Tech" becomes site/index.html, "# Music" becomes site/music.html, "# Shared" appears on both.
 "title:" and "description:" lines are for the browser tab and search results.
-Photos: ![description for people who can't see it](photos/file.jpg). One each at the top, in About and in Book me for.
+Photos: ![description for people who can't see it](photos/file.jpg). One each at the top, in Coming up, in About and in Book me for.
 Never add: client names, phone number, personal or work email, referee details.
 -->
 
@@ -111,6 +111,7 @@ Sydney
 
 <!-- Replace after 11 April 2027. -->
 ### The Wedding Singer
+![The Wedding Singer in yellow neon lettering joined to a microphone, on a purple stage](photos/wedding-singer.jpg)
 Music Director
 The Regals Musical Society
 3 to 11 April 2027

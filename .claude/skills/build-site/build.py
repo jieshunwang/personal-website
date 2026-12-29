@@ -114,8 +114,9 @@ def about(name, text):
 
 def coming_up(name, text):
     [(title, body)] = split(text, 3)[1]
+    body, photo = lift_photo(body, "")
     *facts, link = lines(body)
-    return f'<section class="show">\n<h2>{escape(name)}</h2>\n<h3>{inline(title)}</h3>\n{p(facts)}{button(link)}</section>\n\n'
+    return f'<section class="show">\n{photo}<h2>{escape(name)}</h2>\n<h3>{inline(title)}</h3>\n<div>\n{p(facts)}</div>\n{button(link)}</section>\n\n'
 
 
 def work(name, text):
